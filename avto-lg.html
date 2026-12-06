@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Авто LG — автосервис и автоэлектрик в станице Елизаветинской</title>
+<meta name="description" content="Компьютерная диагностика, автоэлектрика, кондиционеры, сигнализации, ремонт двигателя и ходовой. Легковые и грузовые, возможен выезд. Краснодар, ст. Елизаветинская.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D0D0F;--s1:#141418;--s2:#1a1a1f;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.18);--tx:#F5F5F7;--mu:#9b9ba6;--ac:#7FB0FF;--acd:#16233a;--r:20px;--hd:'Unbounded','Manrope',system-ui,sans-serif;--bd:'Manrope',system-ui,sans-serif;--mo:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;color-scheme:dark}
+body{background:var(--bg);color:var(--tx);font:400 17px/1.6 var(--bd);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+section{padding:clamp(72px,10vw,140px) 0}
+h1,h2,h3{font-family:var(--hd);font-weight:500;line-height:1.12;letter-spacing:-.02em}
+h2{font-size:clamp(1.7rem,3.6vw,2.75rem);max-width:18ch}
+.lead{color:var(--mu);max-width:56ch;margin-top:18px}
+.num{font-family:var(--mo)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font-weight:600;font-size:16px;transition:.25s;border:1px solid transparent}
+.btn.p{background:var(--ac);color:#08111f}
+.btn.p:hover{background:#a6c8ff;transform:translateY(-1px)}
+.btn.g{border-color:var(--line2);background:rgba(255,255,255,.03)}
+.btn.g:hover{border-color:var(--ac);color:var(--ac)}
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;background:rgba(13,13,15,.62);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.hb{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font:600 17px var(--hd);letter-spacing:-.02em}
+.logo svg{width:30px;height:30px}
+nav ul{display:flex;gap:30px;list-style:none;padding:0}
+nav a{color:var(--mu);font-size:15px;font-weight:500;transition:.2s}
+nav a:hover{color:var(--tx)}
+.hr{display:flex;align-items:center;gap:12px}
+.hr .btn{min-height:42px;padding:0 20px;font-size:15px}
+.bg{display:none;width:44px;height:44px;border:1px solid var(--line2);border-radius:12px;place-items:center}
+.bg i,.bg i::before{display:block;width:18px;height:2px;background:var(--tx);position:relative;transition:.25s}
+.bg i::before{content:"";position:absolute;top:-6px}
+.bg[aria-expanded=true] i{background:transparent}
+.bg[aria-expanded=true] i::before{top:0;transform:rotate(45deg)}
+.bg[aria-expanded=true] i::after{content:"";position:absolute;width:18px;height:2px;background:var(--tx);transform:rotate(-45deg)}
+/* hero */
+.hero{padding-top:clamp(120px,14vw,170px);padding-bottom:clamp(64px,8vw,110px);background:radial-gradient(900px 480px at 82% 8%,rgba(127,176,255,.10),transparent 70%)}
+.hg{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,72px);align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:7px 16px 7px 12px;border:1px solid var(--line2);border-radius:999px;font-size:14px;color:var(--mu)}
+.pill b{color:var(--tx);font-family:var(--mo);font-weight:500}
+.pill svg{width:16px;height:16px;fill:var(--ac)}
+h1{font-size:clamp(2.1rem,5.2vw,4.1rem);margin:26px 0 22px;max-width:15ch}
+.hero .lead{font-size:clamp(17px,1.5vw,19px)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:34px;color:var(--mu);font-size:14.5px;list-style:none;padding:0}
+.facts li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ac);margin-right:9px;vertical-align:middle}
+.in>*{opacity:0;transform:translateY(16px);animation:in .8s cubic-bezier(.2,.7,.2,1) forwards}
+.in>*:nth-child(2){animation-delay:.1s}.in>*:nth-child(3){animation-delay:.2s}.in>*:nth-child(4){animation-delay:.3s}.in>*:nth-child(5){animation-delay:.4s}
+.hero .tool{opacity:0;animation:in .9s .35s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes in{to{opacity:1;transform:none}}
+/* symptom tool */
+.tool{background:var(--s1);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3vw,32px)}
+.tool h3{font-size:1.15rem}
+.tool>p{color:var(--mu);font-size:15px;margin:8px 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:9px 15px;border:1px solid var(--line2);border-radius:999px;font-size:14.5px;font-weight:500;transition:.2s}
+.chip:hover{border-color:var(--ac)}
+.chip[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#08111f}
+.res{margin-top:20px;padding:20px;border-radius:16px;background:var(--acd);border:1px solid rgba(127,176,255,.25);min-height:150px;display:flex;flex-direction:column;gap:14px;justify-content:space-between}
+.res strong{display:block;font:500 15px var(--hd);margin-bottom:6px}
+.res p{font-size:15px;color:#c9d6ea}
+.res .btn{align-self:flex-start;min-height:44px;font-size:15px}
+.res.flash{animation:fl .5s}
+@keyframes fl{from{background:#223a63}}
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-top:48px}
+.card{position:relative;background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,2.6vw,30px);overflow:hidden;transition:border-color .3s}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:radial-gradient(260px circle at var(--x,50%) var(--y,0),rgba(127,176,255,.85),transparent 65%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::before{opacity:1}
+.card h3{font-size:1.1rem;margin:18px 0 8px}
+.card p{color:var(--mu);font-size:15.5px}
+.ic{width:42px;height:42px;border-radius:12px;background:var(--acd);display:grid;place-items:center;color:var(--ac)}
+.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.c5{grid-column:span 5;grid-row:span 2}.c4{grid-column:span 4}.c3{grid-column:span 3}.c7{grid-column:span 7}
+.big{font:500 clamp(3rem,5vw,4.4rem)/1 var(--hd);letter-spacing:-.04em;color:var(--ac)}
+.scan{margin-top:26px;border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:16px 18px;font:500 13.5px/1.9 var(--mo);color:var(--mu)}
+.scan span{color:var(--tx)}.scan em{font-style:normal;color:var(--ac)}
+.scan div{overflow:hidden;white-space:nowrap}
+/* tabs */
+.tabs{display:flex;gap:6px;margin-top:44px;overflow-x:auto;padding:5px;border:1px solid var(--line);border-radius:999px;width:fit-content;max-width:100%;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:10px 20px;border-radius:999px;font-weight:600;font-size:15px;color:var(--mu);white-space:nowrap;transition:.2s}
+.tab:hover{color:var(--tx)}
+.tab[aria-selected=true]{background:var(--tx);color:var(--bg)}
+.panel{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;margin-top:14px}
+.rows{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:8px 28px}
+.row{display:flex;justify-content:space-between;gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row b{font-weight:600}.row span{color:var(--mu);font-size:15px;text-align:right;max-width:30ch}
+.side{background:var(--acd);border:1px solid rgba(127,176,255,.25);border-radius:var(--r);padding:30px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.side h3{font-size:1.25rem}.side p{color:#c9d6ea;margin-top:10px;font-size:15.5px}
+.fade{animation:tabin .35s ease}
+@keyframes tabin{from{opacity:0;transform:translateY(8px)}}
+/* trust */
+.tg{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(32px,6vw,90px);align-items:start}
+.rv3{display:grid;gap:14px;margin-top:0}
+.rev{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:24px 26px}
+.rev p{font-size:16px;color:#dcdce2}
+.rev footer{all:unset;display:flex;justify-content:space-between;margin-top:14px;font-size:14px;color:var(--mu)}
+.stars{color:var(--ac);letter-spacing:2px}
+.src{margin-top:12px;color:var(--mu);font-size:14px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.badges span{padding:8px 15px;border:1px solid var(--line2);border-radius:999px;font-size:14.5px}
+.faq{margin-top:clamp(56px,8vw,96px);max-width:820px}
+.q{border-bottom:1px solid var(--line)}
+.q>button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;text-align:left;font-size:18px;font-weight:600}
+.q>button::after{content:"";flex:none;width:12px;height:12px;border-right:2px solid var(--ac);border-bottom:2px solid var(--ac);transform:rotate(45deg) translateY(-3px);transition:.3s}
+.q>button[aria-expanded=true]::after{transform:rotate(225deg)}
+.a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.a>div{overflow:hidden}.a p{color:var(--mu);padding:0 0 24px;max-width:62ch}
+.q.open .a{grid-template-rows:1fr}
+/* contact + footer */
+.band{background:var(--s1);border:1px solid var(--line);border-radius:28px;padding:clamp(30px,5vw,64px);display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:end;background-image:radial-gradient(600px 300px at 100% 0,rgba(127,176,255,.12),transparent 70%)}
+.band h2{max-width:14ch}
+.ct{display:grid;gap:14px;font-size:16px}
+.ct a{color:var(--tx)}.ct a:hover{color:var(--ac)}
+.ct small{display:block;color:var(--mu);font-size:13.5px}
+.tel{font:500 clamp(1.3rem,2.4vw,1.7rem) var(--mo)}
+footer.f{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mu);font-size:14px}
+footer.f .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 30px}
+/* modal */
+dialog{margin:auto;width:min(480px,calc(100% - 28px));max-height:calc(100dvh - 28px);overflow:auto;background:var(--s1);color:var(--tx);border:1px solid var(--line2);border-radius:26px;padding:30px}
+dialog::backdrop{background:rgba(5,5,7,.7);backdrop-filter:blur(6px)}
+dialog[open]{animation:pop .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}}
+dialog h3{font-size:1.35rem;margin-bottom:6px}
+dialog .sub{color:var(--mu);font-size:15px;margin-bottom:22px}
+.x{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);font-size:18px;line-height:1}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+input,select,textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--line2);border-radius:12px;padding:13px 15px;font:inherit;font-size:16px;transition:.2s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 3px rgba(127,176,255,.18)}
+input[aria-invalid=true]{border-color:#ff8a8a}
+textarea{resize:vertical;min-height:84px}
+.err{color:#ff9d9d;font-size:13.5px;margin-top:6px;min-height:0}
+dialog .btn{width:100%;margin-top:22px}
+.ok{text-align:center;padding:14px 0}
+.ok .ic{margin:0 auto 16px;width:56px;height:56px;border-radius:50%}
+.ok p{color:var(--mu);margin:8px 0 18px}
+[hidden]{display:none!important}
+/* reveal */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.rv.on{opacity:1;transform:none}
+/* responsive */
+@media(max-width:960px){
+ .hg,.tg,.band,.panel{grid-template-columns:1fr}
+ .c5,.c4,.c3,.c7{grid-column:span 6;grid-row:auto}
+ .hr .btn{display:none}.bg{display:grid}
+ nav{position:fixed;inset:68px 0 auto;background:rgba(13,13,15,.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:8px 20px 22px;transform:translateY(-8px);opacity:0;pointer-events:none;transition:.25s}
+ nav.open{opacity:1;transform:none;pointer-events:auto}
+ nav ul{flex-direction:column;gap:0}
+ nav a{display:block;padding:16px 0;font-size:18px;color:var(--tx);border-bottom:1px solid var(--line)}
+ nav .btn{display:flex;margin-top:18px}
+}
+@media(min-width:961px){nav .btn{display:none}}
+@media(max-width:620px){
+ body{font-size:16px}
+ .c5,.c4,.c3,.c7{grid-column:span 12}
+ .row{flex-direction:column;gap:4px}.row span{text-align:left;max-width:none}
+ .rows{padding:6px 20px}
+ .cta .btn{flex:1 1 100%}
+ .scan{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv,.in>*,.hero .tool{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-diag" viewBox="0 0 24 24"><path d="M3 12h4l2-6 4 12 2-6h6"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M4.9 7l14.2 10M19.1 7 4.9 17"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6z"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h11v10H2zM13 9h4l3 3v4h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+</defs></svg>
+
+<header>
+ <div class="wrap hb">
+  <a class="logo" href="#top" aria-label="Авто LG — на главную">
+   <svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="9" fill="#16233a"/><path d="M9 7v13h6M20 11h-4v8h4v-3.5h-2" fill="none" stroke="#7FB0FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   Авто LG
+  </a>
+  <nav id="nav" aria-label="Основное меню">
+   <ul>
+    <li><a href="#services">Услуги</a></li>
+    <li><a href="#catalog">Что делаем</a></li>
+    <li><a href="#trust">Отзывы</a></li>
+    <li><a href="#contacts">Контакты</a></li>
+   </ul>
+   <button class="btn p" data-open>Записаться</button>
+  </nav>
+  <div class="hr">
+   <button class="btn p" data-open>Записаться</button>
+   <button class="bg" id="bg" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav"><i></i></button>
+  </div>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap hg">
+  <div class="in">
+   <div><span class="pill"><svg viewBox="0 0 24 24"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.2l-5.9 3.4 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><b>4,7</b> на Яндекс Картах · 39 отзывов</span></div>
+   <h1>Найдём причину, а не просто сбросим ошибку</h1>
+   <p class="lead">Автосервис и автоэлектрик в станице Елизаветинской. Диагностика, двигатель, кондиционеры, сигнализации. Легковые и грузовые, можно с выездом.</p>
+   <div class="cta">
+    <button class="btn p" data-open>Записаться на диагностику</button>
+    <a class="btn g" href="tel:+79201138488">Позвонить</a>
+   </div>
+   <ul class="facts"><li>Оплата картой</li><li>Парковка</li><li>Запчасти на иномарки и отечественные</li></ul>
+  </div>
+  <div class="tool" id="tool">
+   <h3>Что происходит с машиной?</h3>
+   <p>Выберите симптом — подскажем, с чего начнём.</p>
+   <div class="chips" id="chips" role="group" aria-label="Симптомы"></div>
+   <div class="res" id="res" aria-live="polite"></div>
+  </div>
+ </div>
+</section>
+
+<section id="services">
+ <div class="wrap">
+  <h2 class="rv">Чем занимаемся каждый день</h2>
+  <p class="lead rv">От замены масла до ремонта рулевой рейки и электроники. Если машину нужно смотреть на месте — приедем.</p>
+  <div class="bento">
+   <article class="card c5 rv">
+    <span class="ic"><svg><use href="#i-diag"/></svg></span>
+    <h3>Компьютерная диагностика</h3>
+    <p>Считываем ошибки, смотрим данные датчиков и ищем реальную причину. Сброс ошибки — последний шаг, а не первый.</p>
+    <div class="scan" aria-hidden="true"><div>&gt; подключение к блоку управления… <em>готово</em></div><div>&gt; чтение кодов неисправностей… <span>найдено</span></div><div>&gt; проверка причины… <span>в процессе</span></div><div>&gt; сброс ошибок… <em>после ремонта</em></div></div>
+   </article>
+   <article class="card c4 rv"><span class="ic"><svg><use href="#i-bolt"/></svg></span><h3>Автоэлектрика</h3><p>Легковые и грузовые. Не заводится, садится аккумулятор, пропал свет — разберёмся, возможен выезд.</p></article>
+   <article class="card c3 rv"><div class="big num">4,7</div><h3>Яндекс Карты</h3><p>39 отзывов от реальных клиентов.</p></article>
+   <article class="card c3 rv"><span class="ic"><svg><use href="#i-snow"/></svg></span><h3>Кондиционеры</h3><p>Диагностика, ремонт, заправка.</p></article>
+   <article class="card c4 rv"><span class="ic"><svg><use href="#i-shield"/></svg></span><h3>Сигнализации и GPS</h3><p>Продажа, установка, ремонт и разблокировка. GPS-маячки.</p></article>
+   <article class="card c7 rv"><span class="ic"><svg><use href="#i-gear"/></svg></span><h3>Двигатель, ГРМ, сцепление, рулевая</h3><p>Замена масла и фильтров, ГРМ, сцепления. Ремонт и замена рулевой рейки, в том числе электрической. Промывка форсунок и дроссельной заслонки, ремонт турбин.</p></article>
+   <article class="card c5 rv"><span class="ic"><svg><use href="#i-truck"/></svg></span><h3>Грузовой сервис</h3><p>Грузовики, прицепы, авторефрижераторы. Электрика грузовых — в том числе с выездом.</p></article>
+  </div>
+ </div>
+</section>
+
+<section id="catalog" style="padding-top:0">
+ <div class="wrap">
+  <h2 class="rv">Что делаем по направлениям</h2>
+  <div class="tabs rv" role="tablist" id="tabs" aria-label="Направления"></div>
+  <div class="panel" id="panel" role="tabpanel"></div>
+ </div>
+</section>
+
+<section id="trust" style="padding-top:0">
+ <div class="wrap">
+  <div class="tg">
+   <div class="rv">
+    <h2>Приезжают снова и рекомендуют знакомым</h2>
+    <p class="lead">Мы небольшой семейный сервис. Так о нас пишут клиенты на Яндекс Картах — оценка 4,7 по 39 отзывам.</p>
+    <div class="badges"><span>Предварительная запись</span><span>Оплата картой</span><span>Парковка</span><span>Чип-тюнинг</span></div>
+   </div>
+   <div class="rv3">
+    <figure class="rev rv"><div class="stars" aria-label="5 звёзд">★★★★★</div><p>«Запчасти подвозят в течение часа. Пока идёт ремонт, можно вздремнуть на лавочке.»</p><footer><span>злой_строитель</span><span>4 июня</span></footer></figure>
+    <figure class="rev rv"><div class="stars" aria-label="5 звёзд">★★★★★</div><p>«Записывался на диагностику, нашли протечку масла, всё починили и загерметизировали.»</p><footer><span>Кирилл Шубин</span><span>9 августа</span></footer></figure>
+    <figure class="rev rv"><div class="stars" aria-label="5 звёзд">★★★★★</div><p>«Перебрал двигатель — замена колец, сальников клапанов. Машинка как новая поехала. Всегда обращаюсь к нему.»</p><footer><span>Александр Л.</span><span>25 июня</span></footer></figure>
+   </div>
+  </div>
+  <div class="faq" id="faq">
+   <h2 class="rv" style="margin-bottom:28px">Частые вопросы</h2>
+  </div>
+ </div>
+</section>
+
+<section id="contacts" style="padding-top:0">
+ <div class="wrap">
+  <div class="band rv">
+   <div>
+    <h2>Опишите проблему — скажем, что делать</h2>
+    <p class="lead">Оставьте заявку или просто позвоните. Если нужна диагностика — подберём время заранее.</p>
+    <div class="cta"><button class="btn p" data-open>Записаться</button><a class="btn g" href="https://yandex.ru/maps/org/207242069122" target="_blank" rel="noopener">Как доехать</a></div>
+   </div>
+   <div class="ct">
+    <div><a class="tel" href="tel:+79201138488">+7 920 113-84-88</a></div>
+    <div><a href="https://wa.me/79201138488" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://vk.ru/autoservis_auto_lg" target="_blank" rel="noopener">ВКонтакте</a></div>
+    <div>городской округ Краснодар, станица Елизаветинская, Полевая улица, 2/3<small>Режим работы уточняйте по телефону</small></div>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="f"><div class="wrap"><span>© Авто LG — автосервис, автотехцентр, автоэлектрик</span><span>Краснодар, ст. Елизаветинская</span></div></footer>
+
+<dialog id="m" aria-labelledby="mt">
+ <button class="x" id="mx" aria-label="Закрыть">✕</button>
+ <form id="f" novalidate>
+  <h3 id="mt">Запись в Авто LG</h3>
+  <p class="sub">Заполните форму — откроется WhatsApp с готовым сообщением, останется нажать «Отправить».</p>
+  <label for="n">Как вас зовут</label>
+  <input id="n" name="n" autocomplete="name" placeholder="Например, Андрей">
+  <label for="p">Телефон</label>
+  <input id="p" name="p" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" required>
+  <div class="err" id="pe"></div>
+  <label for="t">Что случилось</label>
+  <select id="t" name="t"></select>
+  <label for="c">Комментарий</label>
+  <textarea id="c" name="c" placeholder="Марка, модель, год — если хотите"></textarea>
+  <button class="btn p" type="submit">Отправить в WhatsApp</button>
+ </form>
+ <div class="ok" id="ok" hidden>
+  <span class="ic"><svg><use href="#i-check"/></svg></span>
+  <h3>Сообщение готово</h3>
+  <p>Если WhatsApp не открылся, позвоните: +7 920 113-84-88. Мастер ответит и согласует время.</p>
+  <button class="btn g" id="ok2">Закрыть</button>
+ </div>
+</dialog>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const SY=[
+ ['Горит Check Engine','Диагностика двигателя','Подключим сканер, считаем ошибки и найдём причину. Сбрасываем ошибку только после того, как неисправность устранена.'],
+ ['Не заводится','Не заводится / электрика','Проверим аккумулятор, стартер, генератор, проводку и датчики. Если машина не едет — обсудим выезд автоэлектрика.'],
+ ['Не холодит кондиционер','Кондиционер','Диагностика системы, ремонт и заправка кондиционера. Скажем сразу, что именно требует замены.'],
+ ['Сигнализация глючит','Сигнализация / GPS','Диагностика и ремонт сигнализации, разблокировка, а если нужно — установка новой или GPS-маячка.'],
+ ['Течёт масло','Течь масла / двигатель','Найдём, откуда течёт, устраним и загерметизируем. Заодно проверим, не нужна ли замена масла и фильтров.'],
+ ['Стучит или тяжело крутится руль','Рулевое управление','Диагностика, ремонт или замена рулевой рейки, в том числе электрической.']
+];
+const TABS={
+ 'Диагностика и электрика':[['Компьютерная диагностика','Считывание ошибок, данные датчиков'],['Сброс ошибок','После устранения причины'],['Автоэлектрик легковых и грузовых','Возможен выезд'],['Промывка форсунок','И дроссельной заслонки']],
+ 'Двигатель и ходовая':[['Замена масла и фильтров','Расходники и запчасти'],['Замена ГРМ и сцепления','Иномарки и отечественные авто'],['Рулевая рейка','Ремонт и замена, в том числе электрической'],['Ремонт турбин','Диагностика и ремонт'],['Чип-тюнинг','По запросу']],
+ 'Климат и отопители':[['Автокондиционер','Диагностика, ремонт, заправка'],['Предпусковые подогреватели','Продажа, установка, ремонт'],['Автономные отопители и фены','Типа Webasto: диагностика и ремонт']],
+ 'Безопасность и звук':[['Сигнализации','Продажа, установка, ремонт, разблокировка'],['GPS-маячки','Подбор и установка'],['Магнитолы и планшеты','Подбор, продажа, установка'],['Камеры, парктроники','Камеры заднего вида, парктроник'],['Сабвуферы, усилители, динамики','Подбор и установка']],
+ 'Грузовой сервис':[['Грузовые автомобили','Ремонт и электрика, возможен выезд'],['Ремонт прицепов','Обслуживание и ремонт'],['Авторефрижераторы','Диагностика и ремонт']]
+};
+const FAQ=[
+ ['Нужно ли записываться заранее?','Можно записаться по телефону, в WhatsApp или через форму на сайте. Предварительная запись помогает не ждать в очереди.'],
+ ['Работаете ли вы с грузовыми?','Да. Есть грузовой сервис, электрика грузовых автомобилей, ремонт прицепов и авторефрижераторов.'],
+ ['Можно ли вызвать мастера к машине?','Автоэлектрик может выехать на место. Позвоните и расскажите, что случилось, — скажем, возможен ли выезд.'],
+ ['С какими марками вы работаете?','С иномарками и отечественными автомобилями. Запчасти продаём и меняем.'],
+ ['Можно ли оплатить картой?','Да, принимаем оплату картой. На территории есть парковка.']
+];
+/* modal */
+const m=$('#m'),f=$('#f'),ok=$('#ok'),sel=$('#t');
+sel.innerHTML=['Диагностика','Не знаю, что случилось',...SY.map(s=>s[1]),'Другое'].map(o=>`<option>${o}</option>`).join('');
+function openM(topic){f.hidden=false;ok.hidden=true;$('#pe').textContent='';$('#p').removeAttribute('aria-invalid');if(topic)sel.value=topic;m.showModal();setTimeout(()=>$('#n').focus(),50)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b){e.preventDefault();$('#nav').classList.remove('open');bg.setAttribute('aria-expanded','false');openM(b.dataset.topic)}});
+$('#mx').onclick=$('#ok2').onclick=()=>m.close();
+m.addEventListener('click',e=>{if(e.target===m)m.close()});
+$('#p').addEventListener('input',e=>{let d=e.target.value.replace(/\D/g,'');if(d[0]=='8'||d[0]=='7')d=d.slice(1);d=d.slice(0,10);let s='+7';if(d.length)s+=' ('+d.slice(0,3);if(d.length>=3)s+=') '+d.slice(3,6);if(d.length>=6)s+='-'+d.slice(6,8);if(d.length>=8)s+='-'+d.slice(8,10);e.target.value=d.length?s:''});
+f.addEventListener('submit',e=>{e.preventDefault();const p=$('#p');if(p.value.replace(/\D/g,'').length<11){p.setAttribute('aria-invalid','true');$('#pe').textContent='Введите телефон полностью, например +7 920 113-84-88';p.focus();return}
+ p.removeAttribute('aria-invalid');$('#pe').textContent='';
+ const t=`Здравствуйте! Хочу записаться в Авто LG.\nИмя: ${$('#n').value||'—'}\nТелефон: ${p.value}\nЧто случилось: ${sel.value}${$('#c').value?'\nКомментарий: '+$('#c').value:''}`;
+ window.open('https://wa.me/79201138488?text='+encodeURIComponent(t),'_blank','noopener');f.hidden=true;ok.hidden=false;f.reset()});
+/* burger */
+const bg=$('#bg');bg.onclick=()=>{const o=$('#nav').classList.toggle('open');bg.setAttribute('aria-expanded',o)};
+$$('#nav a').forEach(a=>a.onclick=()=>{$('#nav').classList.remove('open');bg.setAttribute('aria-expanded','false')});
+/* symptoms */
+const chips=$('#chips'),res=$('#res');
+function pick(i){$$('.chip',chips).forEach((c,k)=>c.setAttribute('aria-pressed',k===i));const s=SY[i];res.innerHTML=`<div><strong>С чего начнём</strong><p>${s[2]}</p></div><button class="btn p" data-open data-topic="${s[1]}">Записаться с этой проблемой</button>`;res.classList.remove('flash');void res.offsetWidth;res.classList.add('flash')}
+chips.innerHTML=SY.map((s,i)=>`<button class="chip" aria-pressed="false">${s[0]}</button>`).join('');
+$$('.chip',chips).forEach((c,i)=>c.onclick=()=>pick(i));
+res.innerHTML='<div><strong>Не уверены, что это?</strong><p>Ничего страшного: запишитесь на диагностику, мастер разберётся и объяснит, что нашёл.</p></div><button class="btn p" data-open>Записаться на диагностику</button>';
+/* tabs */
+const tabs=$('#tabs'),panel=$('#panel'),keys=Object.keys(TABS);
+tabs.innerHTML=keys.map((k,i)=>`<button class="tab" role="tab" id="tb${i}" aria-selected="${i==0}" aria-controls="panel" tabindex="${i?-1:0}">${k}</button>`).join('');
+function showTab(i){$$('.tab',tabs).forEach((t,k)=>{t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1});panel.setAttribute('aria-labelledby','tb'+i);
+ panel.innerHTML=`<div class="rows fade">${TABS[keys[i]].map(r=>`<div class="row"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}</div><div class="side fade"><div><h3>Не нашли нужное?</h3><p>Список неполный: делаем и другие работы по электрике, двигателю и ходовой. Позвоните — подскажем, возьмёмся ли.</p></div><button class="btn p" data-open>Записаться</button></div>`}
+$$('.tab',tabs).forEach((t,i)=>{t.onclick=()=>showTab(i);t.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=(i+d+keys.length)%keys.length;showTab(n);$('#tb'+n).focus()}}});
+showTab(0);
+/* faq */
+$('#faq').insertAdjacentHTML('beforeend',FAQ.map((q,i)=>`<div class="q rv"><button aria-expanded="false" aria-controls="a${i}">${q[0]}</button><div class="a" id="a${i}"><div><p>${q[1]}</p></div></div></div>`).join(''));
+$$('.q>button').forEach(b=>b.onclick=()=>{const q=b.parentElement,o=!q.classList.contains('open');q.classList.toggle('open',o);b.setAttribute('aria-expanded',o)});
+/* spotlight borders */
+$$('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}));
+/* scroll reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px'});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*70+'ms';io.observe(el)});
+</script>
+</body>
+</html>
